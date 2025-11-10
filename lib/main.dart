@@ -44,24 +44,22 @@ class _PantallaSensorState extends State<PantallaSensor> {
       LightSensor.luxStream().listen((valor) async {
         setState(() {
           lux = valor.toDouble();
-          modoOscuro = lux < 400; // 🌙 menos luz = modo oscuro
+          modoOscuro = lux < 30; 
         });
 
-        // 🔆 Ajuste automático de brillo
         double brillo;
-        if (lux < 100) {
+        if (lux < 30) {
           brillo = 0.2;
-        } else if (lux < 400) {
+        } else if (lux < 50) {
           brillo = 0.5;
         } else {
           brillo = 1.0;
         }
 
-        // Aplica brillo de pantalla (requiere permisos en Android)
         try {
-          await ScreenBrightness().setScreenBrightness(brillo);
+          await ScreenBrightness().setApplicationScreenBrightness(brillo);
         } catch (e) {
-          print("⚠️ No se pudo ajustar el brillo: $e");
+          print("No se pudo ajustar el brillo: $e");
         }
       });
     }
